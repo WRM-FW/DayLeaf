@@ -1,0 +1,14 @@
+<view class="head">
+  <text class="nav" bindtap="prevYear">‹</text>
+  <text class="year">{{year}}</text>
+  <text class="nav" bindtap="nextYear">›</text>
+  <text class="muted summary">共 {{total}} 篇 · 覆盖 {{covered}} / 366 天</text>
+</view>
+<view wx:for="{{months}}" wx:key="name" class="card month">
+  <view class="month-name">{{item.name}}</view>
+  <view class="grid">
+    <view wx:for="{{item.cells}}" wx:for-item="cell" wx:key="md"
+      class="cell {{cell.count ? 'filled' : ''}} {{cell.md === '02-29' ? 'leap' : ''}}"
+      data-md="{{cell.md}}" bindtap="tapDay">{{cell.day}}</view>
+  </view>
+</view>

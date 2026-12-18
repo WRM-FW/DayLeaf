@@ -1,0 +1,23 @@
+{
+  "pages": ["pages/index/index", "pages/year/year", "pages/search/search", "pages/me/me"],
+  "window": {
+    "navigationBarTitleText": "DayLeaf 日记",
+    "navigationBarBackgroundColor": "#faf6ef",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#faf6ef"
+  },
+  "tabBar": {
+    "color": "#8a7f6d",
+    "selectedColor": "#b3402a",
+    "backgroundColor": "#faf6ef",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "今天" },
+      { "pagePath": "pages/year/year", "text": "366 索引" },
+      { "pagePath": "pages/search/search", "text": "搜索" },
+      { "pagePath": "pages/me/me", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

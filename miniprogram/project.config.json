@@ -1,0 +1,15 @@
+{
+  "description": "DayLeaf 个人日记 · 微信小程序（Local-First，Supabase 同步）",
+  "appid": "touristappid",
+  "projectname": "DayLeaf",
+  "compileType": "miniprogram",
+  "libVersion": "3.4.0",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false
+  },
+  "condition": {}
+}

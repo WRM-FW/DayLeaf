@@ -1,0 +1,53 @@
+<view class="head">
+  <view class="brand"><text class="seal">叶</text><text class="brand-name">DayLeaf</text></view>
+  <view class="big-date">{{monthDay}}</view>
+  <view class="date-row">
+    <text class="nav" bindtap="prevDay">‹ 前一天</text>
+    <picker mode="date" value="{{date}}" bindchange="pickDate">
+      <text class="date-text">{{date}}</text>
+    </picker>
+    <text class="nav" bindtap="nextDay">后一天 ›</text>
+    <text class="nav today" bindtap="goToday">今天</text>
+  </view>
+</view>
+
+<view wx:if="{{entries.length === 0}}" class="card empty">
+  <view>这一天还没有日记。</view>
+  <button class="btn-primary" bindtap="newEntry">写一篇</button>
+</view>
+
+<block wx:for="{{entries}}" wx:key="id">
+  <view class="card" wx:if="{{editingId !== item.id}}">
+    <view class="entry-title">{{item.title || '无标题'}}</view>
+    <view wx:if="{{item.conflictOf}}" class="conflict-tag">冲突副本</view>
+    <text class="entry-body">{{item.contentMd}}</text>
+    <view wx:if="{{item.tags.length}}" class="tags">
+      <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="tag">#{{tag}}</text>
+    </view>
+    <view class="actions">
+      <text class="nav" data-id="{{item.id}}" bindtap="startEdit">编辑</text>
+      <text class="nav danger" data-id="{{item.id}}" bindtap="deleteEntry">删除</text>
+    </view>
+  </view>
+  <view class="card" wx:else>
+    <input class="title-input" placeholder="标题" value="{{draftTitle}}" bindinput="onTitle" />
+    <textarea class="content-input" placeholder="写点什么…（支持 Markdown）"
+      value="{{draftContent}}" bindinput="onContent" auto-height maxlength="-1" />
+    <input class="tags-input" placeholder="标签，空格分隔" value="{{draftTags}}" bindinput="onTags" />
+    <view class="actions">
+      <text class="muted">{{savedHint}}</text>
+      <button class="btn-primary small" bindtap="doneEdit">完成</button>
+    </view>
+  </view>
+</block>
+
+<button wx:if="{{entries.length > 0}}" class="btn-ghost add-btn" bindtap="newEntry">＋ 再写一篇</button>
+
+<view wx:if="{{history.length}}" class="card">
+  <view class="section-title">往年同日</view>
+  <view wx:for="{{history}}" wx:key="id" class="history-item"
+    data-date="{{item.diaryDate}}" bindtap="openHistory">
+    <text class="history-year">{{item.year}}</text>
+    <text class="history-title">{{item.title || item.contentMd}}</text>
+  </view>
+</view>

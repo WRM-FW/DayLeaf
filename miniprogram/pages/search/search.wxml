@@ -1,0 +1,13 @@
+<view class="search-bar">
+  <input class="search-input" placeholder="搜索标题、正文、标签、日期…"
+    value="{{keyword}}" bindinput="onInput" confirm-type="search" />
+</view>
+<view wx:if="{{keyword && results.length === 0}}" class="card empty">没有找到相关日记。</view>
+<view wx:for="{{results}}" wx:key="id" class="card result"
+  data-date="{{item.diaryDate}}" bindtap="open">
+  <view class="result-head">
+    <text class="result-date">{{item.diaryDate}}</text>
+    <text class="result-title">{{item.title || '无标题'}}</text>
+  </view>
+  <text class="result-body">{{item.contentMd}}</text>
+</view>

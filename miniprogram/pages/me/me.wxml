@@ -1,0 +1,35 @@
+<view class="card">
+  <view class="section-title">云同步</view>
+  <view class="muted desc">与 Web 版同一账号双向同步：增量同步、离线队列、冲突保留副本，永不静默覆盖。</view>
+  <block wx:if="{{signedInEmail}}">
+    <view class="row"><text>已登录</text><text class="muted">{{signedInEmail}}</text></view>
+    <view class="row"><text>本机日记</text><text class="muted">{{total}} 篇 · 待同步 {{pending}} 条</text></view>
+    <view class="btn-row">
+      <button class="btn-primary" loading="{{syncing}}" bindtap="doSync">立即同步</button>
+      <button class="btn-ghost" bindtap="doSignOut">退出登录</button>
+    </view>
+  </block>
+  <block wx:else>
+    <input class="field" placeholder="邮箱" value="{{email}}" bindinput="onEmail" />
+    <input class="field" placeholder="密码" password value="{{password}}" bindinput="onPassword" />
+    <view class="btn-row">
+      <button class="btn-primary" bindtap="doSignIn">登录</button>
+      <button class="btn-ghost" bindtap="doSignUp">注册</button>
+    </view>
+  </block>
+</view>
+
+<view class="card">
+  <view class="section-title">数据</view>
+  <view class="row"><text>导出 JSON 备份</text>
+    <button class="btn-ghost small" bindtap="exportJson">复制到剪贴板</button></view>
+</view>
+
+<view class="card" wx:if="{{trashList.length}}">
+  <view class="section-title">回收站</view>
+  <view wx:for="{{trashList}}" wx:key="id" class="trash-item">
+    <text class="trash-title">{{item.diaryDate}} · {{item.title || '无标题'}}</text>
+    <text class="nav" data-id="{{item.id}}" bindtap="restore">恢复</text>
+    <text class="nav danger" data-id="{{item.id}}" bindtap="purge">彻底删除</text>
+  </view>
+</view>
