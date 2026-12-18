@@ -1,3 +1,10 @@
+<view class="profile">
+  <image class="profile-logo" src="/assets/logo.png" mode="aspectFit" />
+  <view>
+    <view class="profile-name">DayLeaf</view>
+    <view class="muted">一片叶子，一天日记</view>
+  </view>
+</view>
 <view class="card">
   <view class="section-title">云同步</view>
   <view class="muted desc">与 Web 版同一账号双向同步：增量同步、离线队列、冲突保留副本，永不静默覆盖。</view>

@@ -12,12 +12,13 @@
 </view>
 
 <view wx:if="{{entries.length === 0}}" class="card empty">
+  <image class="empty-logo" src="/assets/logo.png" mode="aspectFit" />
   <view>这一天还没有日记。</view>
   <button class="btn-primary" bindtap="newEntry">写一篇</button>
 </view>
 
 <block wx:for="{{entries}}" wx:key="id">
-  <view class="card" wx:if="{{editingId !== item.id}}">
+  <view class="card entry-card" wx:if="{{editingId !== item.id}}">
     <view class="entry-title">{{item.title || '无标题'}}</view>
     <view wx:if="{{item.conflictOf}}" class="conflict-tag">冲突副本</view>
     <text class="entry-body">{{item.contentMd}}</text>

@@ -1,13 +1,19 @@
-.head { display: flex; align-items: baseline; gap: 24rpx; padding: 32rpx 24rpx 4rpx; }
-.nav { color: #b3402a; font-size: 44rpx; padding: 0 8rpx; }
-.year { font-size: 56rpx; font-weight: 300; color: #b3402a; }
-.summary { margin-left: auto; }
-.month { padding: 22rpx 24rpx; }
-.month-name { font-size: 27rpx; color: #8a7f6d; letter-spacing: 4rpx; margin-bottom: 14rpx; }
-.grid { display: flex; flex-wrap: wrap; gap: 8rpx; }
-.cell {
-  width: 62rpx; height: 62rpx; line-height: 62rpx; text-align: center;
-  border-radius: 14rpx; background: #f3ecdd; color: #b3a68d; font-size: 24rpx;
+.head { display: flex; align-items: baseline; gap: 26rpx; padding: 36rpx 30rpx 6rpx; }
+.nav {
+  color: #1e4634; font-size: 40rpx; width: 64rpx; height: 64rpx; line-height: 60rpx;
+  text-align: center; background: #fffdf6; border: 1rpx solid #e0d7c2; border-radius: 50%;
 }
-.cell.filled { background: #b3402a; color: #fff; font-weight: 600; }
-.cell.leap { border: 1rpx dashed #d8a294; }
+.year { font-size: 64rpx; font-weight: 800; color: #1e4634; }
+.summary { margin-left: auto; }
+.month { padding: 26rpx 28rpx; }
+.month-name { font-size: 27rpx; color: #5d6b62; letter-spacing: 6rpx; font-weight: 700; margin-bottom: 16rpx; }
+.grid { display: flex; flex-wrap: wrap; gap: 9rpx; }
+.cell {
+  width: 64rpx; height: 64rpx; line-height: 64rpx; text-align: center;
+  border-radius: 18rpx; background: #ece4d2; color: #a89a7d; font-size: 24rpx;
+}
+.cell.filled {
+  background: linear-gradient(160deg, #3f7d5c, #1e4634); color: #f4f8f2; font-weight: 800;
+  box-shadow: 0 8rpx 18rpx -10rpx rgba(30,70,52,.8);
+}
+.cell.leap { border: 1rpx dashed #9db8a6; }

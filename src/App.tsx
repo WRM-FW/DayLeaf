@@ -531,6 +531,7 @@ export default function App() {
             {editor}
             {dayEntries.length === 0 && !editingId ? (
               <div className="empty">
+                <img className="empty-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="" aria-hidden />
                 <p>{t('day.empty')}</p>
                 <button className="primary" onClick={() => startNew(selectedDate)}>{t('day.writeFirst')}</button>
               </div>

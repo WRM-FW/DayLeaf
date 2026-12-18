@@ -1,13 +1,14 @@
-.search-bar { padding: 24rpx; }
+.search-bar { padding: 28rpx 26rpx 6rpx; }
 .search-input {
-  background: #fffdf8; border: 1rpx solid #e8dfd0; border-radius: 999rpx;
-  padding: 18rpx 32rpx; font-size: 29rpx;
+  background: #fffdf6; border: 1rpx solid #e0d7c2; border-radius: 999rpx;
+  padding: 22rpx 36rpx; font-size: 30rpx;
+  box-shadow: 0 12rpx 30rpx -20rpx rgba(30,70,52,.4);
 }
-.empty { text-align: center; color: #8a7f6d; padding: 56rpx 28rpx; }
-.result-head { display: flex; gap: 20rpx; align-items: baseline; margin-bottom: 8rpx; }
-.result-date { color: #b3402a; font-weight: 600; font-size: 26rpx; }
-.result-title { font-weight: 600; }
+.empty { text-align: center; color: #5d6b62; padding: 64rpx 32rpx; }
+.result-head { display: flex; gap: 22rpx; align-items: baseline; margin-bottom: 10rpx; }
+.result-date { color: #3f7d5c; font-weight: 800; font-size: 27rpx; }
+.result-title { font-weight: 800; font-size: 32rpx; }
 .result-body {
-  color: #6d6252; line-height: 1.6; display: -webkit-box;
+  color: #5d6b62; line-height: 1.65; display: -webkit-box;
   -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
