@@ -254,3 +254,4 @@ input, textarea { font: inherit; color: inherit; }
   background: var(--card); outline: none;
 }
 .auth-form input:focus { border-color: var(--red-mid); }
+.brand-logo { width: 34px; height: 34px; border-radius: 9px; }

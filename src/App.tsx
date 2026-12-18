@@ -419,7 +419,7 @@ export default function App() {
     <div className="app">
       <aside className="rail">
         <div className="brand">
-          <span className="seal" aria-hidden>叶</span>
+          <img className="brand-logo" src={`${import.meta.env.BASE_URL}logo.png`} alt="" aria-hidden />
           <div>
             <div className="brand-name">{t('app.name')}</div>
             <div className="brand-tag">{t('app.tagline')}</div>

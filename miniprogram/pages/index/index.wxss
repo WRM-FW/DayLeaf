@@ -24,3 +24,4 @@
 .history-item { display: flex; gap: 20rpx; padding: 14rpx 0; border-top: 1rpx solid #f0e7d8; }
 .history-year { color: #b3402a; font-weight: 600; }
 .history-title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #443c31; }
+.brand-logo { width: 64rpx; height: 64rpx; border-radius: 16rpx; }

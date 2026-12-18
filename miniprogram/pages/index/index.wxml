@@ -1,5 +1,5 @@
 <view class="head">
-  <view class="brand"><text class="seal">叶</text><text class="brand-name">DayLeaf</text></view>
+  <view class="brand"><image class="brand-logo" src="/assets/logo.png" mode="aspectFit" /><text class="brand-name">DayLeaf</text></view>
   <view class="big-date">{{monthDay}}</view>
   <view class="date-row">
     <text class="nav" bindtap="prevDay">‹ 前一天</text>

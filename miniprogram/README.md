@@ -1,6 +1,6 @@
 # DayLeaf 微信小程序
 
-原生小程序（WXML / WXSS / JS），与 Web 版共用 Supabase 项目与同步协议：
+原生小程序（WXML / WXSS / TypeScript），与 Web 版共用 Supabase 项目与同步协议：
 Local-First 本地存储、离线队列、增量同步、冲突保留副本、366 日期索引、往年同日、全文搜索、回收站。
 
 ## 导入开发者工具
