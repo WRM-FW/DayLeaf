@@ -1,10 +1,20 @@
 // @ts-nocheck
 // Supabase REST 直连同步：与 Web 版同一协议
 // 推送 dayleaf_apply_op RPC（幂等+冲突不覆盖），拉取 server_seq 游标增量
-import { SUPABASE_URL, SUPABASE_KEY } from './config';
+import { SUPABASE_URL, SUPABASE_KEY, CLOUD_ENV_ID } from './config';
 import * as store from './store';
 
 function request(path, { method = 'GET', data, token } = {}) {
+  if (CLOUD_ENV_ID && wx.cloud) {
+    return wx.cloud.callFunction({
+      name: 'supabaseProxy',
+      data: { path, method, data, token },
+    }).then((res) => {
+      const { status, data: payload } = res.result || {};
+      if (status >= 200 && status < 300) return payload;
+      throw new Error((payload && (payload.message || payload.msg || payload.error_description)) || `HTTP ${status}`);
+    });
+  }
   return new Promise((resolve, reject) => {
     wx.request({
       url: SUPABASE_URL + path, method, data,

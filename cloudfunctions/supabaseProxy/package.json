@@ -1,0 +1,7 @@
+{
+  "name": "supabaseProxy",
+  "version": "1.0.0",
+  "description": "DayLeaf Supabase REST/Auth proxy",
+  "main": "index.js",
+  "dependencies": {}
+}
