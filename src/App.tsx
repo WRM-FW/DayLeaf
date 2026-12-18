@@ -12,7 +12,8 @@ import { searchEntries } from './domain/search';
 import { planImport } from './domain/importMerge';
 import { IndexedDbDiaryRepository } from './data/indexedDbRepository';
 import { WebPlatformAdapter } from './platform/adapter';
-import { SyncEngine, UnconfiguredTransport } from './sync/engine';
+import { SyncEngine } from './sync/engine';
+import { SupabaseTransport, supabase } from './sync/supabaseTransport';
 import {
   formatDateTime, formatDiaryDate, formatMonthDayLong, formatMonthName,
   formatNumber, formatTime, formatYearMonth, t, weekdayNames,
@@ -22,7 +23,8 @@ type View = 'day' | 'monthDay' | 'index366' | 'search' | 'trash' | 'data';
 
 const repo = new IndexedDbDiaryRepository();
 const platform = new WebPlatformAdapter();
-const syncEngine = new SyncEngine(repo, new UnconfiguredTransport());
+const transport = new SupabaseTransport();
+const syncEngine = new SyncEngine(repo, transport);
 
 function renderMd(md: string): string {
   const html = marked.parse(md, { async: false }) as string;
@@ -49,6 +51,9 @@ export default function App() {
   const [preview, setPreview] = useState(false);
   const [saveState, setSaveState] = useState<'saved' | 'saving' | 'unsaved'>('saved');
   const [notice, setNotice] = useState('');
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  const [authForm, setAuthForm] = useState({ email: '', password: '' });
+  const [syncing, setSyncing] = useState(false);
   const saveTimer = useRef<number | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -114,6 +119,60 @@ export default function App() {
     firstYear: live.length ? Math.min(...live.map((e) => e.year)) : null,
     covered366: byMonthDay.size,
   }), [live, byDate, byMonthDay]);
+
+  const runSync = useCallback(async () => {
+    const user = await transport.currentUser();
+    if (!user) return;
+    setSyncing(true);
+    try {
+      const report = await syncEngine.syncNow(navigator.onLine);
+      await reload();
+      if (report.status === 'ok') {
+        setNotice(t('sync.done', {
+          pushed: report.pushed, pulled: report.pulled, conflicts: report.conflicts,
+        }));
+      } else if (report.status === 'error') {
+        setNotice(t('sync.failed', { reason: report.message ?? '' }));
+      }
+    } finally {
+      setSyncing(false);
+    }
+  }, [reload]);
+
+  useEffect(() => {
+    if (!ready) return;
+    let unsubscribe: (() => void) | null = null;
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUserEmail(session?.user?.email ?? null);
+      if (session?.user) {
+        void runSync();
+        unsubscribe = transport.subscribe(() => { void runSync(); });
+      } else if (unsubscribe) {
+        unsubscribe();
+        unsubscribe = null;
+      }
+    });
+    const onOnlineSync = () => { void runSync(); };
+    window.addEventListener('online', onOnlineSync);
+    return () => {
+      listener.subscription.unsubscribe();
+      window.removeEventListener('online', onOnlineSync);
+      if (unsubscribe) unsubscribe();
+    };
+  }, [ready, runSync]);
+
+  const handleAuth = async (mode: 'signIn' | 'signUp') => {
+    const { email, password } = authForm;
+    if (!email || !password) return;
+    const result = mode === 'signIn'
+      ? await supabase.auth.signInWithPassword({ email, password })
+      : await supabase.auth.signUp({ email, password });
+    if (result.error) {
+      setNotice(t('sync.authFailed', { reason: result.error.message }));
+    } else if (mode === 'signUp' && !result.data.session) {
+      setNotice(t('sync.confirmEmail'));
+    }
+  };
 
   const persistEntry = useCallback(async (entry: DiaryEntry, type: 'upsert' | 'delete') => {
     const op: SyncOperation = {
@@ -584,6 +643,43 @@ export default function App() {
                 <p className="muted">
                   {t('data.storage')}：{persisted ? t('data.storagePersisted') : t('data.storageNotPersisted')}
                 </p>
+              </div>
+            </section>
+            <section className="data-block">
+              <div className="data-label">{t('sync.title')}</div>
+              <div>
+                <p>{t('sync.desc')}</p>
+                {userEmail ? (
+                  <>
+                    <p className="muted">{t('sync.signedInAs', { email: userEmail })}</p>
+                    <div className="row-gap">
+                      <button className="primary" disabled={syncing} onClick={() => void runSync()}>
+                        {syncing ? t('sync.syncing') : t('sync.now')}
+                      </button>
+                      <button onClick={() => void supabase.auth.signOut()}>{t('sync.signOut')}</button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="muted">{t('sync.notSignedIn')}</p>
+                    <div className="auth-form">
+                      <input
+                        type="email" autoComplete="email" placeholder={t('sync.email')}
+                        value={authForm.email}
+                        onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
+                      />
+                      <input
+                        type="password" autoComplete="current-password" placeholder={t('sync.password')}
+                        value={authForm.password}
+                        onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
+                      />
+                      <div className="row-gap">
+                        <button className="primary" onClick={() => void handleAuth('signIn')}>{t('sync.signIn')}</button>
+                        <button onClick={() => void handleAuth('signUp')}>{t('sync.signUp')}</button>
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </section>
             <section className="data-block">
