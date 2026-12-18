@@ -1,13 +1,43 @@
 <view class="search-bar">
-  <input class="search-input" placeholder="搜索标题、正文、标签、日期…"
-    value="{{keyword}}" bindinput="onInput" confirm-type="search" />
-</view>
-<view wx:if="{{keyword && results.length === 0}}" class="card empty">没有找到相关日记。</view>
-<view wx:for="{{results}}" wx:key="id" class="card result"
-  data-date="{{item.diaryDate}}" bindtap="open">
-  <view class="result-head">
-    <text class="result-date">{{item.diaryDate}}</text>
-    <text class="result-title">{{item.title || '无标题'}}</text>
+  <view class="search-box">
+    <image class="search-icon" src="/assets/icons/search-on.png" mode="aspectFit" />
+    <input class="search-input" placeholder="搜索标题、正文、标签、日期…"
+      value="{{keyword}}" bindinput="onInput" confirm-type="search" />
   </view>
-  <text class="result-body">{{item.contentMd}}</text>
 </view>
+
+<block wx:if="{{!keyword}}">
+  <view wx:if="{{tags.length}}" class="block">
+    <view class="block-title">标签</view>
+    <view class="tag-cloud">
+      <text wx:for="{{tags}}" wx:key="*this" class="tag-chip" data-tag="{{item}}" bindtap="tapTag">#{{item}}</text>
+    </view>
+  </view>
+  <view class="block">
+    <view class="block-title">最近写下</view>
+    <view wx:if="{{recent.length === 0}}" class="empty">
+      <image class="empty-logo" src="/assets/logo.png" mode="aspectFit" />
+      <view>还没有日记，去「今天」写下第一篇。</view>
+    </view>
+    <view wx:for="{{recent}}" wx:key="id" class="card result"
+      data-date="{{item.diaryDate}}" bindtap="open">
+      <view class="result-head">
+        <text class="result-date">{{item.diaryDate}}</text>
+        <text class="result-title">{{item.title || '无标题'}}</text>
+      </view>
+      <text class="result-body">{{item.contentMd}}</text>
+    </view>
+  </view>
+</block>
+
+<block wx:else>
+  <view wx:if="{{results.length === 0}}" class="card empty">没有找到相关日记。</view>
+  <view wx:for="{{results}}" wx:key="id" class="card result"
+    data-date="{{item.diaryDate}}" bindtap="open">
+    <view class="result-head">
+      <text class="result-date">{{item.diaryDate}}</text>
+      <text class="result-title">{{item.title || '无标题'}}</text>
+    </view>
+    <text class="result-body">{{item.contentMd}}</text>
+  </view>
+</block>

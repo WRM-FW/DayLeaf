@@ -33,3 +33,5 @@
 .history-item { display: flex; gap: 22rpx; padding: 18rpx 0; border-top: 1rpx solid #f0e8d6; align-items: baseline; }
 .history-year { color: #1e4634; font-weight: 800; font-size: 32rpx; }
 .history-title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #3c4a41; }
+.weekday { color: #3f7d5c; font-size: 28rpx; letter-spacing: 5rpx; font-weight: 700; margin: 2rpx 0 14rpx; }
+.entry-card { border-left: 8rpx solid #3f7d5c; }

@@ -19,19 +19,27 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "今天"
+        "text": "今天",
+        "iconPath": "assets/icons/today.png",
+        "selectedIconPath": "assets/icons/today-on.png"
       },
       {
         "pagePath": "pages/year/year",
-        "text": "366 索引"
+        "text": "366 索引",
+        "iconPath": "assets/icons/index.png",
+        "selectedIconPath": "assets/icons/index-on.png"
       },
       {
         "pagePath": "pages/search/search",
-        "text": "搜索"
+        "text": "搜索",
+        "iconPath": "assets/icons/search.png",
+        "selectedIconPath": "assets/icons/search-on.png"
       },
       {
         "pagePath": "pages/me/me",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/icons/me.png",
+        "selectedIconPath": "assets/icons/me-on.png"
       }
     ]
   },

@@ -1,14 +1,39 @@
-<view class="head">
-  <text class="nav" bindtap="prevYear">‹</text>
-  <text class="year">{{year}}</text>
-  <text class="nav" bindtap="nextYear">›</text>
-  <text class="muted summary">共 {{total}} 篇 · 覆盖 {{covered}} / 366 天</text>
-</view>
-<view wx:for="{{months}}" wx:key="name" class="card month">
-  <view class="month-name">{{item.name}}</view>
-  <view class="grid">
-    <view wx:for="{{item.cells}}" wx:for-item="cell" wx:key="md"
-      class="cell {{cell.count ? 'filled' : ''}} {{cell.md === '02-29' ? 'leap' : ''}}"
-      data-md="{{cell.md}}" bindtap="tapDay">{{cell.day}}</view>
+<view class="hero">
+  <view class="hero-left">
+    <view class="hero-eyebrow">YEAR OF LEAVES</view>
+    <view class="hero-year-row">
+      <text class="hero-nav" bindtap="prevYear">‹</text>
+      <text class="hero-year">{{year}}</text>
+      <text class="hero-nav" bindtap="nextYear">›</text>
+    </view>
+    <view class="hero-stats">共 {{total}} 篇 · 覆盖 {{covered}} 天</view>
+    <view class="hero-sub">每一天，都是一片叶子</view>
   </view>
+  <view class="ring-wrap">
+    <canvas type="2d" id="ring" class="ring"></canvas>
+    <view class="ring-center">
+      <view class="ring-num">{{percent}}%</view>
+      <view class="ring-label">366 天</view>
+    </view>
+  </view>
+</view>
+
+<view class="months">
+  <view wx:for="{{months}}" wx:key="name" class="month-row">
+    <view class="month-label">
+      <text class="month-num">{{item.num}}</text>
+      <text class="month-name">月</text>
+      <text class="month-count" wx:if="{{item.count}}">{{item.count}} 篇</text>
+    </view>
+    <view class="dots">
+      <view wx:for="{{item.cells}}" wx:for-item="cell" wx:key="md"
+        class="dot {{cell.count ? 'filled' : ''}} {{cell.isToday ? 'today' : ''}} {{cell.md === '02-29' ? 'leap' : ''}}"
+        data-md="{{cell.md}}" bindtap="tapDay"></view>
+    </view>
+  </view>
+</view>
+<view class="legend">
+  <view class="legend-item"><view class="dot filled"></view><text>已写</text></view>
+  <view class="legend-item"><view class="dot"></view><text>未写</text></view>
+  <view class="legend-item"><view class="dot today"></view><text>今天</text></view>
 </view>

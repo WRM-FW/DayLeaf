@@ -4,7 +4,7 @@ import { addDays, todayKey, monthDayOf } from '../../utils/dates';
 
 Page({
   data: {
-    date: todayKey(), monthDay: '', year: 0, entries: [], history: [],
+    date: todayKey(), monthDay: '', year: 0, weekday: '', entries: [], history: [],
     editingId: '', draftTitle: '', draftContent: '', draftTags: '', savedHint: '',
   },
   onShow() {
@@ -14,8 +14,10 @@ Page({
   },
   load(date) {
     const entries = store.byDate(date);
+    const WEEK = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+    const weekday = WEEK[new Date(`${date}T12:00:00`).getDay()];
     this.setData({
-      date, monthDay: monthDayOf(date), year: Number(date.slice(0, 4)),
+      date, monthDay: monthDayOf(date), year: Number(date.slice(0, 4)), weekday,
       entries, history: store.sameDayHistory(monthDayOf(date), Number(date.slice(0, 4))),
       editingId: '', savedHint: '',
     });

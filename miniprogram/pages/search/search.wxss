@@ -1,10 +1,24 @@
-.search-bar { padding: 28rpx 26rpx 6rpx; }
-.search-input {
+.search-bar { padding: 28rpx 26rpx 10rpx; }
+.search-box {
+  display: flex; align-items: center; gap: 16rpx;
   background: #fffdf6; border: 1rpx solid #e0d7c2; border-radius: 999rpx;
-  padding: 22rpx 36rpx; font-size: 30rpx;
-  box-shadow: 0 12rpx 30rpx -20rpx rgba(30,70,52,.4);
+  padding: 10rpx 32rpx 10rpx 28rpx;
+  box-shadow: 0 16rpx 36rpx -22rpx rgba(30,70,52,.45);
+}
+.search-icon { width: 40rpx; height: 40rpx; flex: none; opacity: .75; }
+.search-input { flex: 1; font-size: 30rpx; height: 72rpx; }
+.block { padding: 18rpx 0 4rpx; }
+.block-title {
+  font-size: 27rpx; color: #3f7d5c; letter-spacing: 6rpx; font-weight: 800;
+  padding: 10rpx 34rpx 4rpx;
+}
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 14rpx; padding: 14rpx 30rpx 6rpx; }
+.tag-chip {
+  background: #dcebe0; color: #1e4634; font-size: 27rpx; font-weight: 600;
+  padding: 10rpx 28rpx; border-radius: 999rpx;
 }
 .empty { text-align: center; color: #5d6b62; padding: 64rpx 32rpx; }
+.empty-logo { width: 120rpx; height: 120rpx; border-radius: 30rpx; margin-bottom: 24rpx; box-shadow: 0 16rpx 36rpx -18rpx rgba(30,70,52,.55); }
 .result-head { display: flex; gap: 22rpx; align-items: baseline; margin-bottom: 10rpx; }
 .result-date { color: #3f7d5c; font-weight: 800; font-size: 27rpx; }
 .result-title { font-weight: 800; font-size: 32rpx; }

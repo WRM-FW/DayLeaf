@@ -1,19 +1,49 @@
-.head { display: flex; align-items: baseline; gap: 26rpx; padding: 36rpx 30rpx 6rpx; }
-.nav {
-  color: #1e4634; font-size: 40rpx; width: 64rpx; height: 64rpx; line-height: 60rpx;
-  text-align: center; background: #fffdf6; border: 1rpx solid #e0d7c2; border-radius: 50%;
+.hero {
+  margin: 26rpx 26rpx 8rpx;
+  background: linear-gradient(150deg, #2c5c43 0%, #1e4634 55%, #153526 100%);
+  border-radius: 40rpx;
+  padding: 44rpx 40rpx;
+  display: flex; justify-content: space-between; align-items: center;
+  box-shadow: 0 28rpx 52rpx -26rpx rgba(21, 53, 38, 0.75);
+  color: #eef4ec;
 }
-.year { font-size: 64rpx; font-weight: 800; color: #1e4634; }
-.summary { margin-left: auto; }
-.month { padding: 26rpx 28rpx; }
-.month-name { font-size: 27rpx; color: #5d6b62; letter-spacing: 6rpx; font-weight: 700; margin-bottom: 16rpx; }
-.grid { display: flex; flex-wrap: wrap; gap: 9rpx; }
-.cell {
-  width: 64rpx; height: 64rpx; line-height: 64rpx; text-align: center;
-  border-radius: 18rpx; background: #ece4d2; color: #a89a7d; font-size: 24rpx;
+.hero-eyebrow { font-size: 21rpx; letter-spacing: 7rpx; color: #a8c8b2; font-weight: 700; }
+.hero-year-row { display: flex; align-items: center; gap: 22rpx; margin: 10rpx 0 6rpx; }
+.hero-year { font-size: 88rpx; font-weight: 800; line-height: 1.05; letter-spacing: 2rpx; }
+.hero-nav {
+  width: 56rpx; height: 56rpx; line-height: 52rpx; text-align: center;
+  border: 1rpx solid rgba(238,244,236,.4); border-radius: 50%; font-size: 36rpx; color: #d9e9dc;
 }
-.cell.filled {
-  background: linear-gradient(160deg, #3f7d5c, #1e4634); color: #f4f8f2; font-weight: 800;
-  box-shadow: 0 8rpx 18rpx -10rpx rgba(30,70,52,.8);
+.hero-stats { font-size: 29rpx; font-weight: 700; }
+.hero-sub { font-size: 25rpx; color: #a8c8b2; margin-top: 6rpx; letter-spacing: 3rpx; }
+.ring-wrap { position: relative; width: 196rpx; height: 196rpx; flex: none; }
+.ring { width: 196rpx; height: 196rpx; }
+.ring-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
 }
-.cell.leap { border: 1rpx dashed #9db8a6; }
+.ring-num { font-size: 44rpx; font-weight: 800; line-height: 1.1; }
+.ring-label { font-size: 22rpx; color: #a8c8b2; letter-spacing: 3rpx; }
+.months {
+  margin: 22rpx 26rpx; background: #fffdf6; border: 1rpx solid #e0d7c2;
+  border-radius: 36rpx; padding: 14rpx 34rpx;
+  box-shadow: 0 14rpx 36rpx -22rpx rgba(30,70,52,.35);
+}
+.month-row { display: flex; align-items: center; gap: 26rpx; padding: 20rpx 0; border-bottom: 1rpx solid #f0e8d6; }
+.month-row:last-child { border-bottom: none; }
+.month-label { width: 104rpx; flex: none; display: flex; align-items: baseline; gap: 4rpx; flex-wrap: wrap; }
+.month-num { font-size: 40rpx; font-weight: 800; color: #1e4634; }
+.month-name { font-size: 24rpx; color: #5d6b62; }
+.month-count { width: 100%; font-size: 21rpx; color: #97a198; }
+.dots { flex: 1; display: flex; flex-wrap: wrap; gap: 11rpx; }
+.dot {
+  width: 26rpx; height: 26rpx; border-radius: 50%;
+  background: #e7dfca; flex: none;
+}
+.dot.filled { background: linear-gradient(150deg, #4c9169, #1e4634); box-shadow: 0 4rpx 10rpx -4rpx rgba(30,70,52,.7); }
+.dot.today { background: #c0563a; box-shadow: 0 0 0 5rpx #f6e3da; }
+.dot.leap { border: 1rpx dashed #9db8a6; background: transparent; width: 24rpx; height: 24rpx; }
+.dot.leap.filled { background: linear-gradient(150deg, #4c9169, #1e4634); }
+.legend { display: flex; gap: 44rpx; justify-content: center; padding: 6rpx 0 36rpx; }
+.legend-item { display: flex; align-items: center; gap: 12rpx; color: #5d6b62; font-size: 24rpx; }
+.legend .dot { width: 20rpx; height: 20rpx; }
